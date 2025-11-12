@@ -1,0 +1,40 @@
+# Binaries for programs and plugins
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Test binaries and coverage artifacts
+*.test
+*.out
+*.coverprofile
+coverage/
+
+# Intermediate object files and archives
+*.o
+*.a
+*.obj
+
+# Build output directories
+bin/
+build/
+dist/
+tmp/
+
+# Dependency and module caches
+/vendor/
+/go.work
+/go.work.sum
+.gocache/
+.gomodcache/
+
+# IDE/editor files
+.idea/
+.vscode/
+*.swp
+
+
+internal.md
+config.yaml
+x402.md

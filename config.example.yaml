@@ -1,0 +1,42 @@
+server:
+  address: 0.0.0.0
+  port: 4021
+
+facilitator:
+  useCoinbase: true
+  apiKeyID: "uuid"
+  apiKeySecret: "b64payload"
+  url: ""
+  timeoutSeconds: 10
+
+endpoints:
+  - name: resource1
+    path: /resource1
+    method: GET
+    response:
+      message: "Paid joke endpoint"
+    upstreamURL: "https://your-forwarded-url"  # Actual upstream target after payment
+    paywall:
+      # In USDC
+      amount: "0.001" 
+      payTo: "0x2b6be9e0a21c08d9c0A648ba3dBce2d15E9F391E"
+      description: "Access protected resource"
+      resourceRootURL: "https://your-forwarded-url" # What we advertise in the 402 (metadata)
+      maxTimeoutSeconds: 60
+      testnet: false
+      termsOfServiceURL: "https://example.com/tos-resource1" # Payer implicitly agrees upon X-PAYMENT
+      termsVersion: "2025-11-11"
+  - name: quotes
+    path: /quote
+    method: GET
+    response:
+      message: "Paid quote endpoint"
+    paywall:
+      amount: "0.002"
+      payTo: "0x2b6be9e0a21c08d9c0A648ba3dBce2d15E9F391E"
+      description: "Access inspirational quotes"
+      resourceRootURL: "http://localhost:4021"
+      maxTimeoutSeconds: 60
+      testnet: false
+      termsOfServiceURL: "https://example.com/tos-quotes"
+      termsVersion: "2025-11-11"
